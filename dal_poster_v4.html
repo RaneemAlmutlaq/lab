@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Arial',sans-serif;background:#fff;color:#0a1628;width:680px;}
+  .poster{width:680px;background:#fff;overflow:hidden;}
+
+  .header{background:#0a1628;padding:16px 24px 12px;border-bottom:4px solid #1D9E75;display:flex;align-items:center;gap:16px;}
+  .header-text{flex:1;}
+  .header h1{font-size:19px;font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:1px;line-height:1.25;}
+  .header h1 span{color:#1D9E75;}
+  .header h1 .sub{font-size:13px;color:#9FE1CB;font-weight:400;letter-spacing:3px;display:block;margin-top:3px;}
+  .tagline{font-size:10px;color:#9FE1CB;letter-spacing:3px;margin-top:4px;}
+
+  .info-bar{background:#f0faf5;padding:10px 20px;display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;border-bottom:2px solid #d0ede0;}
+  .info-divider{background:#d0ede0;}
+  .info-col{padding:4px 14px;}
+  .info-label{font-size:9px;font-weight:700;color:#1D9E75;letter-spacing:2px;margin-bottom:4px;text-transform:uppercase;}
+  .info-val{font-size:10px;color:#334;line-height:1.6;}
+  .info-val strong{color:#0a1628;}
+
+  .sections{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;background:#d0ede0;padding:2px;}
+  .card{background:#fff;padding:12px 14px;}
+  .card-title{font-size:10px;font-weight:800;color:#1D9E75;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px;}
+  .card-title .num{background:#1D9E75;color:#fff;width:18px;height:18px;border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;flex-shrink:0;}
+  .card p{font-size:10px;color:#445;line-height:1.6;}
+  .obj-item{display:flex;align-items:flex-start;gap:6px;margin-bottom:5px;}
+  .obj-item .check{color:#1D9E75;font-size:12px;margin-top:1px;flex-shrink:0;}
+  .obj-item span{font-size:10px;color:#445;line-height:1.5;}
+
+  .mid-section{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#d0ede0;padding:0 2px 2px;}
+  .big-card{background:#fff;padding:14px 16px;}
+
+  .hw-item{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+  .hw-dot{width:8px;height:8px;border-radius:50%;background:#1D9E75;flex-shrink:0;}
+  .hw-item span{font-size:10px;color:#445;}
+
+  .track-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
+  .track-label{font-size:11px;font-weight:900;width:16px;text-align:center;flex-shrink:0;}
+  .track-bar{height:16px;border-radius:8px;flex:1;display:flex;align-items:center;padding-left:10px;font-size:8px;font-weight:700;letter-spacing:1px;}
+  .track-gate{font-size:9px;width:46px;text-align:right;flex-shrink:0;font-weight:700;}
+
+  .flow-step{display:flex;align-items:flex-start;gap:8px;margin-bottom:4px;}
+  .flow-icon{width:26px;height:26px;border-radius:50%;background:#e8f5ee;border:1.5px solid #1D9E75;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+  .flow-title{font-size:10px;font-weight:700;color:#0a1628;margin-bottom:1px;}
+  .flow-desc{font-size:9px;color:#667;}
+  .flow-arrow{color:#1D9E75;font-size:11px;margin:1px 0 1px 10px;}
+
+  .bot-section{display:grid;grid-template-columns:1fr 1fr 1fr;gap:2px;background:#d0ede0;padding:0 2px 2px;}
+  .ch-row{display:grid;grid-template-columns:1fr 4px 1fr;gap:4px;margin-bottom:6px;align-items:start;}
+  .ch-divider{background:#d0ede0;}
+  .conclusion-box{background:#e8f5ee;border-left:3px solid #1D9E75;padding:8px 10px;border-radius:0 4px 4px 0;margin-top:6px;}
+  .conclusion-box p{font-size:9.5px;color:#445;line-height:1.6;}
+  .conclusion-box .achieved{color:#1D9E75;font-weight:700;font-size:10px;margin-top:4px;}
+
+  .future-section{padding:2px;background:#d0ede0;}
+  .future-card{background:#fff;padding:12px 16px;}
+
+  .footer{background:#0a1628;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;border-top:4px solid #1D9E75;}
+  .footer-left{font-size:12px;font-weight:800;letter-spacing:1px;color:#fff;}
+  .footer-left span{color:#1D9E75;}
+  .footer-right{font-size:9px;color:#9FE1CB;text-align:right;}
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo-area">
+      <svg width="68" height="68" viewBox="0 0 200 210">
+        <path d="M30 90 Q28 60 50 50 L150 50 Q172 60 170 90 L170 185 Q170 200 155 200 L45 200 Q30 200 30 185 Z" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round"/>
+        <path d="M80 50 L80 28 Q80 15 100 15 Q120 15 120 28 L120 50" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="65" cy="200" r="12" fill="#1D9E75"/>
+        <circle cx="135" cy="200" r="12" fill="#1D9E75"/>
+        <rect x="82" y="68" width="12" height="18" rx="4" fill="#1D9E75"/>
+        <rect x="106" y="68" width="12" height="18" rx="4" fill="#1D9E75"/>
+        <path d="M105 95 L105 165 Q105 185 85 185 Q68 185 65 170" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+        <path d="M78 148 Q78 175 97 178 Q118 180 120 160 Q122 140 140 128 Q158 116 165 90" fill="none" stroke="#B7860B" stroke-width="5" stroke-dasharray="10,7" stroke-linecap="round"/>
+        <circle cx="78" cy="148" r="8" fill="#B7860B"/>
+        <circle cx="168" cy="72" r="18" fill="#B7860B"/>
+        <circle cx="168" cy="69" r="8" fill="#fff"/>
+        <path d="M168 87 L168 100" stroke="#B7860B" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>DAL &nbsp;|&nbsp; <span>دال</span>
+        <span class="sub">AUTONOMOUS PATH-TRACKING LUGGAGE ASSISTANT</span>
+      </h1>
+      <div class="tagline">SCAN YOUR TICKET · FOLLOW THE TRACK · REACH YOUR GATE</div>
+    </div>
+  </div>
+
+  <!-- INFO BAR -->
+  <div class="info-bar">
+    <div class="info-col">
+      <div class="info-label">👥 Team Members</div>
+      <div class="info-val">Raneem Almutlaq · Lama Aldossary<br>Fedaa Alsabea · Ghada Bohlaiga · Maha Alabash</div>
+    </div>
+    <div class="info-divider"></div>
+    <div class="info-col">
+      <div class="info-label">📚 Course</div>
+      <div class="info-val"><strong>Robotics &amp; Intelligent Systems</strong><br>Kit: LEGO SPIKE Prime · Blocks Programming</div>
+    </div>
+    <div class="info-divider"></div>
+    <div class="info-col">
+      <div class="info-label">👩‍🏫 Instructor</div>
+      <div class="info-val"><strong>Ms. Hind Alzahrani</strong><br><span style="color:#1D9E75;font-size:9px;letter-spacing:1px;font-weight:700;">YEAR 2026</span></div>
+    </div>
+  </div>
+
+  <!-- TOP 3 -->
+  <div class="sections">
+    <div class="card">
+      <div class="card-title"><span class="num">1</span> Introduction</div>
+      <p>DAL is an autonomous path-tracking luggage assistant that guides passengers to their correct airport gate. The passenger scans their boarding pass; a top color sensor reads the ticket color, then a bottom color sensor follows the matching colored floor track — <span style="color:#c0392b;font-weight:700;">Red</span>, <span style="color:#2471a3;font-weight:700;">Blue</span>, or <span style="color:#1D9E75;font-weight:700;">Green</span> — delivering luggage to the right gate with no human help.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="num">2</span> Problem Statement</div>
+      <p>Navigating large airports while carrying heavy luggage is stressful and time-consuming. Passengers often miss gates or need staff assistance. DAL automates the entire journey from the loading area to the gate, reducing effort and minimizing the chance of missed flights.</p>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="num">3</span> Objectives</div>
+      <div class="obj-item"><span class="check">✔</span><span>Scan and detect boarding pass color (Red / Blue / Green)</span></div>
+      <div class="obj-item"><span class="check">✔</span><span>Autonomously follow the correct colored floor track</span></div>
+      <div class="obj-item"><span class="check">✔</span><span>Carry passenger luggage from loading area to gate</span></div>
+      <div class="obj-item"><span class="check">✔</span><span>Detect and avoid obstacles via ultrasonic sensor</span></div>
+      <div class="obj-item"><span class="check">✔</span><span>Reduce human effort in airport navigation</span></div>
+    </div>
+  </div>
+
+  <!-- MIDDLE: Design + Methodology -->
+  <div class="mid-section">
+
+    <!-- 4. ROBOT DESIGN with full environment map -->
+    <div class="big-card">
+      <div class="card-title"><span class="num">4</span> Robot Design / System Overview</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;">
+
+        <div>
+          <div style="font-size:9px;font-weight:700;color:#1D9E75;letter-spacing:1px;margin-bottom:6px;">HARDWARE COMPONENTS</div>
+          <div class="hw-item"><div class="hw-dot" style="background:#0a1628;"></div><span>LEGO SPIKE Prime Hub</span></div>
+          <div class="hw-item"><div class="hw-dot" style="background:#c0392b;"></div><span><strong>Color Sensor (top)</strong> — reads ticket</span></div>
+          <div class="hw-item"><div class="hw-dot" style="background:#2471a3;"></div><span><strong>Color Sensor (bottom)</strong> — tracks floor</span></div>
+          <div class="hw-item"><div class="hw-dot" style="background:#EF9F27;"></div><span>Ultrasonic Distance Sensor</span></div>
+          <div class="hw-item"><div class="hw-dot"></div><span>Medium Motor</span></div>
+          <div class="hw-item"><div class="hw-dot"></div><span>LEGO Technic Chassis</span></div>
+
+          <div style="font-size:9px;font-weight:700;color:#1D9E75;letter-spacing:1px;margin:10px 0 6px;">FLOOR TRACKS</div>
+          <div class="track-row">
+            <span class="track-label" style="color:#c0392b;">R</span>
+            <div class="track-bar" style="background:#fde8e8;border:1.5px solid #c0392b;color:#c0392b;">● RED track</div>
+            <span class="track-gate" style="color:#c0392b;">Gate A</span>
+          </div>
+          <div class="track-row">
+            <span class="track-label" style="color:#2471a3;">B</span>
+            <div class="track-bar" style="background:#e8f0fd;border:2px solid #2471a3;color:#2471a3;">● BLUE track</div>
+            <span class="track-gate" style="color:#2471a3;">Gate B</span>
+          </div>
+          <div class="track-row">
+            <span class="track-label" style="color:#1D9E75;">G</span>
+            <div class="track-bar" style="background:#e8f5ee;border:1.5px solid #1D9E75;color:#1D9E75;">● GREEN track</div>
+            <span class="track-gate" style="color:#1D9E75;">Gate C</span>
+          </div>
+          <div style="font-size:8px;color:#778;margin-top:4px;">Bottom sensor follows matching track from loading area to gate.</div>
+        </div>
+
+        <!-- ENVIRONMENT MAP — full, not clipped -->
+        <div>
+          <div style="font-size:9px;font-weight:700;color:#1D9E75;letter-spacing:1px;margin-bottom:6px;">FLOOR ENVIRONMENT</div>
+          <svg width="270" height="300" viewBox="0 0 270 300" style="display:block;border-radius:6px;">
+
+            <!-- dark floor background -->
+            <rect width="270" height="300" fill="#1e1e2e" rx="6"/>
+
+            <!-- Airport runway markings right side -->
+            <rect x="195" y="0" width="75" height="300" fill="#2a2a3a"/>
+            <!-- yellow dashes -->
+            <line x1="208" y1="10" x2="208" y2="88" stroke="#EF9F27" stroke-width="2" stroke-dasharray="8,6"/>
+            <line x1="208" y1="108" x2="208" y2="188" stroke="#EF9F27" stroke-width="2" stroke-dasharray="8,6"/>
+            <line x1="208" y1="208" x2="208" y2="290" stroke="#EF9F27" stroke-width="2" stroke-dasharray="8,6"/>
+            <!-- gate dividers -->
+            <line x1="195" y1="100" x2="270" y2="100" stroke="#444" stroke-width="1"/>
+            <line x1="195" y1="200" x2="270" y2="200" stroke="#444" stroke-width="1"/>
+
+            <!-- GATE LABELS -->
+            <rect x="198" y="28" width="68" height="44" rx="3" fill="#252535"/>
+            <text x="232" y="48" text-anchor="middle" font-family="Arial" font-size="9" fill="#c0392b" font-weight="700">GATE A</text>
+            <text x="232" y="62" text-anchor="middle" font-family="Arial" font-size="7" fill="#888">Red Zone</text>
+
+            <rect x="198" y="128" width="68" height="44" rx="3" fill="#252535"/>
+            <text x="232" y="148" text-anchor="middle" font-family="Arial" font-size="9" fill="#2471a3" font-weight="700">GATE B</text>
+            <text x="232" y="162" text-anchor="middle" font-family="Arial" font-size="7" fill="#888">Blue Zone</text>
+
+            <rect x="198" y="228" width="68" height="44" rx="3" fill="#252535"/>
+            <text x="232" y="248" text-anchor="middle" font-family="Arial" font-size="9" fill="#1D9E75" font-weight="700">GATE C</text>
+            <text x="232" y="262" text-anchor="middle" font-family="Arial" font-size="7" fill="#888">Green Zone</text>
+
+            <!-- START / LOADING AREA bottom left -->
+            <rect x="4" y="220" width="80" height="70" rx="5" fill="#2a2a1a" stroke="#EF9F27" stroke-width="1.5" stroke-dasharray="5,3"/>
+            <text x="44" y="248" text-anchor="middle" font-family="Arial" font-size="9" font-weight="700" fill="#EF9F27">START</text>
+            <text x="44" y="262" text-anchor="middle" font-family="Arial" font-size="7" fill="#EF9F27">🧳 LOADING AREA</text>
+
+            <!-- TICKET SCANNER -->
+            <rect x="4" y="180" width="72" height="34" rx="4" fill="#112035" stroke="#1D9E75" stroke-width="1"/>
+            <text x="40" y="194" text-anchor="middle" font-family="Arial" font-size="7" fill="#1D9E75" font-weight="700">TICKET SCAN HERE</text>
+            <circle cx="22" cy="207" r="5" fill="#c0392b"/>
+            <circle cx="40" cy="207" r="5" fill="#2471a3"/>
+            <circle cx="58" cy="207" r="5" fill="#1D9E75"/>
+
+            <!-- WHITE TRACK BORDERS (3 lanes) -->
+            <!-- Each track: white outer border, colored dashes inside -->
+
+            <!-- RED TRACK path + white edges -->
+            <path d="M76 195 Q90 195 100 178 Q118 148 138 118 Q158 88 178 60 Q188 46 196 46" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+            <path d="M76 195 Q90 195 100 178 Q118 148 138 118 Q158 88 178 60 Q188 46 196 46" fill="none" stroke="#1e1e2e" stroke-width="7" stroke-linecap="round"/>
+            <path d="M76 195 Q90 195 100 178 Q118 148 138 118 Q158 88 178 60 Q188 46 196 46" fill="none" stroke="#c0392b" stroke-width="5" stroke-dasharray="9,6" stroke-linecap="round"/>
+
+            <!-- BLUE TRACK path -->
+            <path d="M76 210 Q100 210 118 210 Q145 210 162 195 Q178 178 190 162 Q196 154 196 150" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+            <path d="M76 210 Q100 210 118 210 Q145 210 162 195 Q178 178 190 162 Q196 154 196 150" fill="none" stroke="#1e1e2e" stroke-width="7" stroke-linecap="round"/>
+            <path d="M76 210 Q100 210 118 210 Q145 210 162 195 Q178 178 190 162 Q196 154 196 150" fill="none" stroke="#2471a3" stroke-width="5" stroke-dasharray="9,6" stroke-linecap="round"/>
+
+            <!-- GREEN TRACK path -->
+            <path d="M76 222 Q100 222 124 230 Q152 240 170 254 Q184 264 196 262" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
+            <path d="M76 222 Q100 222 124 230 Q152 240 170 254 Q184 264 196 262" fill="none" stroke="#1e1e2e" stroke-width="7" stroke-linecap="round"/>
+            <path d="M76 222 Q100 222 124 230 Q152 240 170 254 Q184 264 196 262" fill="none" stroke="#1D9E75" stroke-width="5" stroke-dasharray="9,6" stroke-linecap="round"/>
+
+            <!-- CART on blue track (midway) -->
+            <g transform="translate(138,204)">
+              <rect x="-13" y="-10" width="26" height="18" rx="3" fill="#0d2030" stroke="#2471a3" stroke-width="1.2"/>
+              <rect x="-10" y="-7" width="14" height="9" rx="1" fill="#0a1520"/>
+              <text x="-3" y="-0.5" text-anchor="middle" font-family="Arial" font-size="5" fill="#2471a3" font-weight="700">B</text>
+              <!-- sensor arm up -->
+              <rect x="-2" y="-18" width="4" height="10" rx="2" fill="#1abfbf"/>
+              <rect x="-6" y="-24" width="12" height="7" rx="2" fill="#f0f0f0" stroke="#ccc" stroke-width="0.5"/>
+              <!-- wheels -->
+              <circle cx="-8" cy="11" r="4" fill="#222" stroke="#2471a3" stroke-width="0.8"/>
+              <circle cx="8" cy="11" r="4" fill="#222" stroke="#2471a3" stroke-width="0.8"/>
+            </g>
+
+            <!-- DIRECTION ARROWS on each track -->
+            <text x="115" y="155" font-family="Arial" font-size="9" fill="#c0392b" opacity="0.8">→</text>
+            <text x="148" y="207" font-family="Arial" font-size="9" fill="#2471a3" opacity="0.8">→</text>
+            <text x="130" y="240" font-family="Arial" font-size="9" fill="#1D9E75" opacity="0.8">→</text>
+
+            <!-- LEGEND bottom -->
+            <rect x="4" y="4" width="188" height="26" rx="3" fill="#111" opacity="0.7"/>
+            <circle cx="16" cy="17" r="4" fill="#c0392b"/>
+            <text x="24" y="21" font-family="Arial" font-size="8" fill="#c0392b">Red → Gate A</text>
+            <circle cx="88" cy="17" r="4" fill="#2471a3"/>
+            <text x="96" y="21" font-family="Arial" font-size="8" fill="#2471a3">Blue → Gate B</text>
+            <circle cx="156" cy="17" r="4" fill="#1D9E75"/>
+            <text x="164" y="21" font-family="Arial" font-size="8" fill="#1D9E75">Green → C</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. METHODOLOGY -->
+    <div class="big-card">
+      <div class="card-title"><span class="num">5</span> Methodology / Workflow</div>
+      <div class="flow-step">
+        <div class="flow-icon">🧳</div>
+        <div class="flow-content"><div class="flow-title">Place Luggage</div><div class="flow-desc">Passenger loads bags onto DAL cart at the loading area</div></div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">
+        <div class="flow-icon">🎫</div>
+        <div class="flow-content"><div class="flow-title">Scan Boarding Pass</div><div class="flow-desc">Passenger holds colored ticket over the top color sensor</div></div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">
+        <div class="flow-icon" style="font-size:10px;">🎨</div>
+        <div class="flow-content">
+          <div class="flow-title">Detect Ticket Color</div>
+          <div class="flow-desc">
+            <span style="color:#c0392b;font-weight:700;">Red</span> → Gate A &nbsp;|&nbsp;
+            <span style="color:#2471a3;font-weight:700;">Blue</span> → Gate B &nbsp;|&nbsp;
+            <span style="color:#1D9E75;font-weight:700;">Green</span> → Gate C
+          </div>
+        </div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">
+        <div class="flow-icon">🛤</div>
+        <div class="flow-content"><div class="flow-title">Follow the Matching Track</div><div class="flow-desc">Bottom color sensor locks onto matching colored floor line and steers autonomously</div></div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">
+        <div class="flow-icon" style="font-size:10px;">📡</div>
+        <div class="flow-content"><div class="flow-title">Obstacle Detection</div><div class="flow-desc">Ultrasonic sensor detects obstacles and stops safely</div></div>
+      </div>
+      <div class="flow-arrow">↓</div>
+      <div class="flow-step">
+        <div class="flow-icon">✅</div>
+        <div class="flow-content"><div class="flow-title">Arrive at Gate</div><div class="flow-desc">Cart stops at the correct gate — passenger boards on time!</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM 3 -->
+  <div class="bot-section">
+    <div class="card">
+      <div class="card-title"><span class="num">6</span> Programming / Software</div>
+      <div class="hw-item"><div class="hw-dot" style="background:#0a1628;"></div><span><strong>Language:</strong> LEGO SPIKE Prime Blocks</span></div>
+      <div class="hw-item"><div class="hw-dot"></div><span><strong>Logic:</strong> Color-based decision making</span></div>
+      <div class="hw-item"><div class="hw-dot" style="background:#c0392b;"></div><span>If RED → follow red track → Gate A</span></div>
+      <div class="hw-item"><div class="hw-dot" style="background:#2471a3;"></div><span>If BLUE → follow blue track → Gate B</span></div>
+      <div class="hw-item"><div class="hw-dot" style="background:#1D9E75;"></div><span>If GREEN → follow green track → Gate C</span></div>
+      <div class="hw-item"><div class="hw-dot" style="background:#EF9F27;"></div><span><strong>Safety:</strong> Stop if ultrasonic &lt; 15 cm</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="num">7</span> Challenges &amp; Solutions</div>
+      <div class="ch-row">
+        <div><div style="font-size:9px;font-weight:700;color:#c0392b;margin-bottom:2px;">Challenge</div><div style="font-size:9px;color:#556;">Color sensor misreads under different lighting</div></div>
+        <div class="ch-divider"></div>
+        <div><div style="font-size:9px;font-weight:700;color:#1D9E75;margin-bottom:2px;">Solution</div><div style="font-size:9px;color:#556;">Calibrated thresholds for each color</div></div>
+      </div>
+      <div class="ch-row">
+        <div><div style="font-size:9px;font-weight:700;color:#c0392b;margin-bottom:2px;">Challenge</div><div style="font-size:9px;color:#556;">Cart drifts off the colored track</div></div>
+        <div class="ch-divider"></div>
+        <div><div style="font-size:9px;font-weight:700;color:#1D9E75;margin-bottom:2px;">Solution</div><div style="font-size:9px;color:#556;">Correction loop using bottom sensor</div></div>
+      </div>
+      <div class="ch-row">
+        <div><div style="font-size:9px;font-weight:700;color:#c0392b;margin-bottom:2px;">Challenge</div><div style="font-size:9px;color:#556;">Ticket not read on first scan</div></div>
+        <div class="ch-divider"></div>
+        <div><div style="font-size:9px;font-weight:700;color:#1D9E75;margin-bottom:2px;">Solution</div><div style="font-size:9px;color:#556;">Added retry loop with delay</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="num">8</span> Conclusion</div>
+      <div class="conclusion-box">
+        <p>DAL successfully demonstrates an autonomous path-tracking luggage assistant that reads a boarding pass color (Red, Blue, or Green), selects the matching floor track, and navigates to the correct gate — fully autonomous, no human needed. It applies color sensing, line following, and obstacle detection to solve a real airport navigation problem.</p>
+        <div class="achieved">✔ All objectives were achieved!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FUTURE -->
+  <div class="future-section">
+    <div class="future-card">
+      <div class="card-title"><span class="num">9</span> Future Improvements</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:4px;">
+        <div class="obj-item"><span style="color:#1D9E75;font-size:10px;flex-shrink:0;">➤</span><span style="font-size:10px;color:#556;">Expand to more gate color zones</span></div>
+        <div class="obj-item"><span style="color:#1D9E75;font-size:10px;flex-shrink:0;">➤</span><span style="font-size:10px;color:#556;">AI-based ticket reading via camera</span></div>
+        <div class="obj-item"><span style="color:#1D9E75;font-size:10px;flex-shrink:0;">➤</span><span style="font-size:10px;color:#556;">Wireless app control &amp; live tracking</span></div>
+        <div class="obj-item"><span style="color:#1D9E75;font-size:10px;flex-shrink:0;">➤</span><span style="font-size:10px;color:#556;">Scale to full airport multi-zone routing</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <svg width="28" height="28" viewBox="0 0 200 210">
+        <path d="M30 90 Q28 60 50 50 L150 50 Q172 60 170 90 L170 185 Q170 200 155 200 L45 200 Q30 200 30 185 Z" fill="none" stroke="#1D9E75" stroke-width="14" stroke-linejoin="round"/>
+        <path d="M80 50 L80 28 Q80 15 100 15 Q120 15 120 28 L120 50" fill="none" stroke="#1D9E75" stroke-width="14" stroke-linecap="round"/>
+        <circle cx="65" cy="200" r="12" fill="#1D9E75"/>
+        <circle cx="135" cy="200" r="12" fill="#1D9E75"/>
+        <rect x="82" y="68" width="12" height="18" rx="4" fill="#fff"/>
+        <rect x="106" y="68" width="12" height="18" rx="4" fill="#fff"/>
+        <path d="M105 95 L105 165 Q105 185 85 185 Q68 185 65 170" fill="none" stroke="#1D9E75" stroke-width="14" stroke-linecap="round"/>
+      </svg>
+      <div class="footer-left">GUIDING <span>PASSENGERS.</span> CARRYING <span>LUGGAGE.</span> REACHING <span>GATES.</span></div>
+    </div>
+    <div class="footer-right">DAL · دال &nbsp;|&nbsp; Autonomous Path-Tracking Luggage Assistant · 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
